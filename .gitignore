@@ -1,0 +1,11 @@
+out/
+cache/
+broadcast/*/dry-run/
+docs/book/
+
+# Niemals committen
+.env
+.env.*
+!.env.example
+*.key
+keystore/
