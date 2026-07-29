@@ -5,15 +5,24 @@
 
 ## Base Sepolia (chainId 84532)
 
-Deployed am **27.07.2026**. Alle vier Contracts auf Sourcify mit `exact_match`
-verifiziert (Basescan-Verify steht noch aus, dafür fehlt der API-Key).
+Deployed am **27.07.2026**. Alle vier Contracts sind **doppelt verifiziert**: Sourcify
+mit `exact_match` und Basescan mit vollem Quelltext (nachgezogen am 29.07.2026).
 
-| Contract         | Adresse                                                                                                                         | Verify        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `BasedromeToken` | [`0xc82691662EA72169fb0de68ee9F951aa70e8311A`](https://sepolia.basescan.org/address/0xc82691662EA72169fb0de68ee9F951aa70e8311A) | `exact_match` |
-| `VotingEscrow`   | [`0x99F9E46f5Cd8920597270874E2Fe5e737a975558`](https://sepolia.basescan.org/address/0x99F9E46f5Cd8920597270874E2Fe5e737a975558) | `exact_match` |
-| `Voter`          | [`0x8CDE0496A391FE7AE71bE0D95b86981B30f8CD1B`](https://sepolia.basescan.org/address/0x8CDE0496A391FE7AE71bE0D95b86981B30f8CD1B) | `exact_match` |
-| `Minter`         | [`0x97FA04438608A662F73c3FB816e1aC127B058F5b`](https://sepolia.basescan.org/address/0x97FA04438608A662F73c3FB816e1aC127B058F5b) | `exact_match` |
+| Contract         | Adresse                                                                                                                         | Sourcify      | Basescan |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `BasedromeToken` | [`0xc82691662EA72169fb0de68ee9F951aa70e8311A`](https://sepolia.basescan.org/address/0xc82691662EA72169fb0de68ee9F951aa70e8311A) | `exact_match` | ✅       |
+| `VotingEscrow`   | [`0x99F9E46f5Cd8920597270874E2Fe5e737a975558`](https://sepolia.basescan.org/address/0x99F9E46f5Cd8920597270874E2Fe5e737a975558) | `exact_match` | ✅       |
+| `Voter`          | [`0x8CDE0496A391FE7AE71bE0D95b86981B30f8CD1B`](https://sepolia.basescan.org/address/0x8CDE0496A391FE7AE71bE0D95b86981B30f8CD1B) | `exact_match` | ✅       |
+| `Minter`         | [`0x97FA04438608A662F73c3FB816e1aC127B058F5b`](https://sepolia.basescan.org/address/0x97FA04438608A662F73c3FB816e1aC127B058F5b) | `exact_match` | ✅       |
+
+Basescan-Status unabhängig über die Etherscan-V2-API gegengeprüft (`getsourcecode`),
+nicht nur der Erfolgsmeldung von `forge` geglaubt. Compiler `v0.8.35+commit.47b9dedd`,
+Optimizer an mit 200 Runs, Quelltextgrößen 25 kB bis 223 kB.
+
+Ein kosmetischer Rest: Basescan zeigt bei `LicenseType` nichts an, weil `forge` das Feld
+beim Verify nicht mitschickt. Der SPDX-Header `GPL-2.0-or-later` steht in jeder
+hochgeladenen Quelldatei, die Lizenz ist also im Quelltext dokumentiert, nur nicht im
+Metadatenfeld des Explorers.
 
 Deployer: `0x302Bdd0173dbAB8CB893B500fc22f21feAADef22` (Wegwerf-Key, nur Testnet)
 
@@ -74,5 +83,7 @@ Wochengrenze ab, der Lock ist also minimal kürzer als volle vier Jahre.
 
 ## Offen
 
-- Basescan-Verify, sobald `BASESCAN_API_KEY` in `.env` steht
-- CL-Gauges brauchen einen NFPM auf Base Sepolia (eigenes V3-Deployment oder Skip)
+- CL-Gauges brauchen einen NFPM auf Base Sepolia. Auf dem Testnetz existiert kein
+  Slipstream-Deployment, also müsste ein eigener Uniswap-V3-Stack (Factory, Position
+  Manager, Testpool) daneben deployed werden. Erst dann lässt sich der In-Range-Beweis
+  live on-chain führen statt nur im Unit-Test gegen Mocks.
